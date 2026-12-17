@@ -537,7 +537,6 @@
     .choice-btn:nth-child(2) .choice-key{background:var(--teal)}
     .choice-btn:nth-child(3) .choice-key{background:var(--coral)}
     .choice-label{display:block;font-size:1.08rem;font-weight:900;line-height:1.35}
-    .choice-detail{display:block;margin-top:3px;color:var(--muted);font-size:.92rem;line-height:1.45;font-weight:600}
     .choice-arrow{width:23px;height:23px;color:var(--muted)}
     .feedback{
       margin-top:18px;
@@ -748,67 +747,25 @@
       font-size:.88rem;
       font-weight:700;
     }
+    /* 手機版開始與結局畫面（遊戲畫面規則統一在檔案最後一段，不再互相覆蓋） */
     @media (max-width:900px){
       .app{padding:10px;align-items:start}
       .shell{
         grid-template-columns:1fr;
         grid-template-areas:"side" "stage";
-        min-height:calc(100dvh - 20px);
         border-radius:22px;
       }
+      body:not([data-screen="game"]) .shell{min-height:calc(100dvh - 20px)}
       body[data-screen="start"] .shell,
       body[data-screen="ending"] .shell{grid-template-areas:"stage" "side"}
       body[data-screen="ending"] .side{display:none}
-      .side{
-        gap:10px;
-        padding:14px 16px;
-        border-right:0;
-        border-bottom:2px solid var(--line);
-      }
+      .side{border-right:0;border-bottom:2px solid var(--line)}
       body[data-screen="start"] .side{border-bottom:0;border-top:2px solid var(--line)}
-      .day-label{font-size:.82rem}
-      .clock{font-size:2rem}
-      .day-track{margin-top:0}
-      .track{height:7px}
-      .track-labels{display:none}
-      .scene{min-height:168px}
-      .scene svg{min-height:168px}
-      body[data-screen="game"] .scene{display:none}
-      .metrics{grid-template-columns:repeat(2,1fr);gap:8px;margin-top:0}
-      .metric{padding:8px 9px;border-radius:13px}
-      .metric-top{gap:6px;margin-bottom:5px}
-      .metric-icon{width:26px;height:26px;flex-basis:26px;border-radius:8px}
-      .metric-icon svg{width:17px;height:17px}
-      .metric-name{font-size:.86rem}
-      .metric-value{font-size:1rem}
-      .metric-bar{height:7px}
-      .metric-warning{display:none!important}
-      .stage{padding:16px 14px 20px}
-      .game-top{margin-bottom:9px}
-      .ghost-btn{min-height:38px;padding:6px 10px}
-      .timer-wrap{margin-bottom:10px}
-      .timer-track{height:10px}
       .game-title{font-size:clamp(2.45rem,13vw,3.6rem)}
       .lead{font-size:1rem}
       .rules{grid-template-columns:1fr;gap:9px;margin-top:22px}
       .rule{display:grid;grid-template-columns:42px 1fr;column-gap:12px;padding:13px}
       .rule-icon{grid-row:span 2;margin:0}
-      .event-card{padding:17px 15px;border-radius:21px}
-      .speaker-row{gap:10px;margin-bottom:10px}
-      .avatar{width:46px;height:46px;flex-basis:46px;border-radius:14px}
-      .speaker-name{font-size:1rem}
-      .speaker-meta{font-size:.82rem;line-height:1.35}
-      .event-time{padding:6px 8px;font-size:.88rem}
-      .event-title{font-size:1.55rem}
-      .quote{margin-top:11px;padding:11px 13px;font-size:1rem;line-height:1.5}
-      .event-body{margin-top:10px;font-size:.94rem;line-height:1.55}
-      .choices{gap:9px;margin-top:12px}
-      .choice-btn{grid-template-columns:36px 1fr;min-height:60px;padding:10px 12px;border-radius:16px}
-      .choice-key{width:36px;height:36px;border-radius:11px}
-      .choice-label{font-size:1rem}
-      .choice-detail{font-size:.86rem;line-height:1.35}
-      .feedback{margin-top:12px;padding:16px}
-      .choice-arrow{display:none}
       .report-card{padding:23px 18px}
       .report-top{gap:14px}
       .score-badge{width:104px;height:104px;flex-basis:104px}
@@ -817,14 +774,10 @@
       .report-scale{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
       .report-scale div{font-size:.68rem;padding:8px 3px}
       .ending-actions .primary-btn,.ending-actions .secondary-btn{flex:1 1 150px}
-      .feedback-actions{align-items:center;flex-direction:row;margin-top:14px}
-      .feedback-actions .primary-btn{min-height:52px;padding:11px 16px;white-space:nowrap}
-      .auto-note{flex:1;line-height:1.45}
     }
     @media (max-width:420px){
       .app{padding:0}
       .shell{min-height:100dvh;border:0;border-radius:0;box-shadow:none}
-      .phase-pill{display:none}
       .progress-dots{display:none}
       .report-top{align-items:center}
       .ending-title{font-size:1.9rem}
@@ -909,22 +862,6 @@
     .ending-hero[data-tier="4"]{box-shadow:8px 8px 0 rgba(201,147,10,.45)}
     .ending-hero[data-tier="0"]{filter:saturate(.82)}
     @media (max-width:900px){
-      .shell{grid-template-columns:1fr}
-      body[data-screen="game"] .scene{display:block;min-height:196px}
-      .scene{min-height:196px}
-      .scene svg{min-height:196px}
-      .scene-caption{display:none}
-      .scene-bubble{font-size:.86rem;max-width:58%;padding:7px 10px}
-      .scene[data-speaker="boss"] .scene-bubble{font-size:1.02rem}
-      .colleague-bubble{font-size:.76rem;top:40%}
-      .metrics{grid-template-columns:repeat(4,1fr);gap:6px}
-      .metric{padding:7px 6px}
-      .metric-top{gap:4px}
-      .metric-icon{display:none}
-      .metric-name{font-size:.72rem;line-height:1.25}
-      .metric-value{font-size:.95rem}
-      .sound-bar{justify-content:flex-start;margin-bottom:8px}
-      .sound-btn{min-height:40px;padding:7px 12px;font-size:.92rem}
       body[data-screen="ending"] .stage{padding:14px 12px 20px}
       .ending-body{padding:20px 16px 24px}
       .ending-score-row{gap:10px}
@@ -1004,91 +941,93 @@
       100%{opacity:0;transform:translate(-46px,-16px) scale(.82)}
     }
 
-    /* ===== 手機一屏版：不捲動、台詞只出現一次、選項只有大字 ===== */
-    .choice-btn{min-height:64px}
+    /* ===== 手機一屏版（唯一一套手機遊戲規則）：不捲動、台詞只出現一次、選項只有白色大字 ===== */
     @media (max-width:900px){
-      .footer-note{display:none}
+      .footer-note{display:none!important}
       .sound-bar{margin:0;padding:6px 10px 0;gap:8px}
-      .sound-btn{min-height:34px;padding:5px 11px;font-size:.86rem;gap:6px}
+      .sound-btn{min-height:32px;padding:4px 11px;font-size:.86rem;gap:6px}
       .sound-btn svg{width:16px;height:16px}
       .sound-btn .state{padding:1px 7px;font-size:.76rem}
+      /* 遊戲畫面鎖定一屏：html 與 body 都不捲動 */
+      html:has(body[data-screen="game"]){height:100%;overflow:hidden}
       body[data-screen="game"]{height:100dvh;overflow:hidden}
       body[data-screen="game"] .app{height:100dvh;padding:0;align-items:stretch}
       body[data-screen="game"] .app>div{display:flex;flex-direction:column;height:100%;min-height:0}
-      body[data-screen="game"] .shell{flex:1;min-height:0;border-left:0;border-right:0;border-bottom:0;border-radius:0;box-shadow:none}
-      .side{gap:6px;padding:8px 12px}
+      body[data-screen="game"] .shell{
+        flex:1;min-height:0;display:flex;flex-direction:column;
+        border-left:0;border-right:0;border-bottom:0;border-radius:0;box-shadow:none;
+      }
+      /* 上半部：時間一排、場景橫幅、四指標一排 */
+      .side{flex:0 0 auto;gap:6px;padding:6px 12px 8px}
       .clock-card{align-items:center}
       .day-label{display:none}
-      .clock{font-size:1.55rem}
+      .clock{font-size:1.4rem;line-height:1.1}
       .phase-pill{display:block;padding:4px 9px;font-size:.78rem}
-      .track{height:6px}
-      .scene{height:clamp(104px,19dvh,160px);min-height:0;border-radius:16px}
+      .day-track{display:none}
+      .scene{height:clamp(88px,15dvh,124px);min-height:0;border-radius:16px;flex:0 0 auto}
       .scene svg{height:100%;min-height:0}
-      /* 台詞只放在下方對話框，場景泡泡不再重複同一句 */
-      .scene-bubble,.colleague-bubble,.scene-caption{display:none}
-      .metrics{grid-template-columns:repeat(4,1fr);gap:6px}
-      .metric{padding:6px 7px;border-radius:12px}
+      .scene-bubble,.colleague-bubble,.scene-caption{display:none!important}
+      .metrics{grid-template-columns:repeat(4,1fr);gap:5px;margin-top:0}
+      .metric{padding:5px 6px;border-radius:12px}
       .metric-top{gap:3px;margin-bottom:4px}
       .metric-icon{display:none}
+      .metric-warning{display:none!important}
       .metric-name{font-size:0;line-height:1.2;white-space:nowrap}
-      .metric-name::after{font-size:.7rem;font-weight:900}
+      .metric-name::after{font-size:.68rem;font-weight:900}
       .metric[data-metric="work"] .metric-name::after{content:"工作完成"}
       .metric[data-metric="satisfaction"] .metric-name::after{content:"主管滿意"}
       .metric[data-metric="stamina"] .metric-name::after{content:"體力"}
       .metric[data-metric="sanity"] .metric-name::after{content:"理智"}
-      .metric-value{font-size:.94rem}
+      .metric-value{font-size:.92rem}
       .metric-bar{height:6px}
+      /* 下半部：事件與倒數同區、對話只留台詞、選項貼齊底部 */
       .stage{padding:8px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-      body[data-screen="game"] .stage{display:flex;flex-direction:column;min-height:0}
+      body[data-screen="game"] .stage{flex:1;min-height:0;display:flex;flex-direction:column}
       #gameScreen{display:flex;flex-direction:column;flex:1;min-height:0}
       #gameScreen[hidden]{display:none!important}
-      .game-top{margin-bottom:6px}
+      .game-top{margin-bottom:5px}
       .event-count{font-size:.95rem}
       .progress-dots{display:none}
-      .ghost-btn{min-height:34px;padding:5px 11px;font-size:.9rem}
-      .timer-wrap{margin-bottom:8px;gap:8px}
+      .ghost-btn{min-height:32px;padding:4px 11px;font-size:.9rem}
+      .timer-wrap{margin-bottom:7px;gap:8px}
       .timer-label{font-size:.84rem;gap:4px}
       .timer-label svg{width:16px;height:16px}
       .timer-track{height:9px}
       .timer-seconds{min-width:3rem;font-size:.92rem}
-      .paused-banner{margin-bottom:8px;padding:9px 12px}
-      /* 對話框只顯示說話角色與台詞，標題、說明、身分小字都拿掉 */
-      .event-card{padding:12px 14px;border-radius:18px;box-shadow:4px 4px 0 rgba(23,35,59,.16)}
+      .paused-banner{margin-bottom:7px;padding:8px 12px}
+      .event-card{flex:0 0 auto;padding:10px 14px;border-radius:18px;box-shadow:4px 4px 0 rgba(23,35,59,.16)}
       .event-card::before{display:none}
-      .speaker-row{gap:9px;margin-bottom:8px}
-      .avatar{width:36px;height:36px;flex-basis:36px;border-radius:11px}
+      .speaker-row{gap:9px;margin-bottom:7px}
+      .avatar{width:34px;height:34px;flex-basis:34px;border-radius:11px}
       .speaker-name{font-size:1rem}
       .speaker-meta{display:none}
       .event-time{padding:4px 8px;font-size:.85rem}
-      .event-title,.event-body{display:none}
-      .quote{margin:0;padding:10px 12px;border-left-width:5px;border-radius:0 12px 12px 0;font-size:1.08rem;line-height:1.5}
+      .event-title,.event-body{display:none!important}
+      .quote{margin:0;padding:9px 12px;border-left-width:5px;border-radius:0 12px 12px 0;font-size:1.06rem;line-height:1.45}
       .event-card[data-speaker="employee"] .quote{border-left-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,transparent)}
-      /* 三個選項固定在下半部，只留白色大字 */
-      .choices{margin-top:auto;padding-top:10px;gap:8px}
-      .choice-btn{grid-template-columns:38px 1fr;min-height:56px;padding:10px 14px;border-radius:16px;background:var(--navy-2);color:#fff;box-shadow:3px 3px 0 rgba(23,35,59,.25)}
+      .choices{margin-top:auto;padding-top:9px;gap:7px}
+      .choice-btn{grid-template-columns:36px 1fr;min-height:52px;padding:9px 14px;border-radius:16px;background:var(--navy-2);color:#fff;box-shadow:3px 3px 0 rgba(23,35,59,.25)}
       .choice-btn:hover{background:var(--navy)}
       .choice-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(23,35,59,.25)}
-      .choice-key{width:38px;height:38px;border-radius:12px;background:var(--gold);color:#17233b}
+      .choice-key{width:36px;height:36px;border-radius:12px;background:var(--gold);color:#17233b}
       .choice-btn:nth-child(2) .choice-key{background:var(--teal);color:#fff}
       .choice-btn:nth-child(3) .choice-key{background:var(--coral);color:#fff}
-      .choice-label{font-size:1.18rem;color:#fff;letter-spacing:.02em}
+      .choice-label{font-size:1.16rem;color:#fff;letter-spacing:.02em}
       .choice-arrow{display:none}
-      .feedback{margin-top:auto;padding:13px 14px;border-radius:18px}
-      .feedback-head{margin-bottom:7px}
-      .feedback-text{font-size:1rem;line-height:1.55}
-      .delta-chips{margin-top:10px;gap:6px}
-      .delta-chip{padding:5px 8px;font-size:.82rem}
-      .feedback-actions{margin-top:12px}
-      .feedback-actions .primary-btn{min-height:48px}
+      .feedback{margin-top:auto;padding:12px 14px;border-radius:18px}
+      .feedback-head{margin-bottom:6px}
+      .feedback-text{font-size:.98rem;line-height:1.5}
+      .delta-chips{margin-top:9px;gap:5px;flex-wrap:nowrap}
+      .delta-chip{padding:4px 6px;font-size:.76rem;white-space:nowrap}
+      .feedback-actions{margin-top:11px}
+      .feedback-actions .primary-btn{min-height:46px;padding:10px 16px;white-space:nowrap}
+      .auto-note{display:none}
     }
     @media (max-width:900px) and (max-height:720px){
-      .sound-btn{min-height:32px}
-      .clock{font-size:1.3rem}
-      .scene{height:clamp(92px,16dvh,118px)}
-      .metric{padding:5px 7px}
-      .avatar{width:30px;height:30px;flex-basis:30px}
-      .quote{padding:8px 11px;font-size:1rem;line-height:1.45}
-      .choice-btn{min-height:50px}
+      .scene{height:clamp(80px,13dvh,96px)}
+      .clock{font-size:1.25rem}
+      .quote{padding:8px 11px;font-size:1rem}
+      .choice-btn{min-height:48px}
       .choice-label{font-size:1.1rem}
     }
   </style>
@@ -1911,7 +1850,10 @@
           var delta=deltas[metric.key];
           var chip=document.createElement("span");
           chip.className="delta-chip "+(delta>0?"up":(delta<0?"down":"flat"));
-          chip.textContent=metric.name+" "+(delta>0?"+":"")+delta;
+          var chipName=window.innerWidth<=900
+            ? {work:"工作",satisfaction:"滿意",stamina:"體力",sanity:"理智"}[metric.key]
+            : metric.name;
+          chip.textContent=chipName+" "+(delta>0?"+":"")+delta;
           el.deltaChips.appendChild(chip);
         });
         var isLast=state.index===EVENTS.length-1;
@@ -2466,6 +2408,22 @@
       document.addEventListener("visibilitychange",function(){
         if(document.hidden && state.screen==="game") pauseGame();
       });
+
+      /* 手機場景是橫幅高度：裁切取景讓主角與來找他的人都看得清楚，電腦版維持完整辦公室 */
+      var sceneSvg = el.scene.querySelector("svg");
+      var mobileQuery = window.matchMedia("(max-width:900px)");
+      function frameScene(){
+        if(!sceneSvg) return;
+        if(mobileQuery.matches){
+          sceneSvg.setAttribute("viewBox","0 52 400 158");
+          sceneSvg.setAttribute("preserveAspectRatio","xMidYMid slice");
+        }else{
+          sceneSvg.setAttribute("viewBox","0 0 400 300");
+          sceneSvg.setAttribute("preserveAspectRatio","xMidYMid meet");
+        }
+      }
+      if(mobileQuery.addEventListener) mobileQuery.addEventListener("change",frameScene);
+      frameScene();
 
       setClock("09:00","打卡前");
       renderMetrics();
