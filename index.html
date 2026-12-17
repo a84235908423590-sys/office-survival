@@ -6,9 +6,9 @@
   <meta name="color-scheme" content="light dark" />
   <link rel="icon" href="data:," />
   <title>上班族生存模擬</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+  
+  
+  
   <style>
     :root{
       color-scheme:light dark;
@@ -1003,6 +1003,94 @@
       0%{opacity:1;transform:translate(0,0) scale(1)}
       100%{opacity:0;transform:translate(-46px,-16px) scale(.82)}
     }
+
+    /* ===== 手機一屏版：不捲動、台詞只出現一次、選項只有大字 ===== */
+    .choice-btn{min-height:64px}
+    @media (max-width:900px){
+      .footer-note{display:none}
+      .sound-bar{margin:0;padding:6px 10px 0;gap:8px}
+      .sound-btn{min-height:34px;padding:5px 11px;font-size:.86rem;gap:6px}
+      .sound-btn svg{width:16px;height:16px}
+      .sound-btn .state{padding:1px 7px;font-size:.76rem}
+      body[data-screen="game"]{height:100dvh;overflow:hidden}
+      body[data-screen="game"] .app{height:100dvh;padding:0;align-items:stretch}
+      body[data-screen="game"] .app>div{display:flex;flex-direction:column;height:100%;min-height:0}
+      body[data-screen="game"] .shell{flex:1;min-height:0;border-left:0;border-right:0;border-bottom:0;border-radius:0;box-shadow:none}
+      .side{gap:6px;padding:8px 12px}
+      .clock-card{align-items:center}
+      .day-label{display:none}
+      .clock{font-size:1.55rem}
+      .phase-pill{display:block;padding:4px 9px;font-size:.78rem}
+      .track{height:6px}
+      .scene{height:clamp(104px,19dvh,160px);min-height:0;border-radius:16px}
+      .scene svg{height:100%;min-height:0}
+      /* 台詞只放在下方對話框，場景泡泡不再重複同一句 */
+      .scene-bubble,.colleague-bubble,.scene-caption{display:none}
+      .metrics{grid-template-columns:repeat(4,1fr);gap:6px}
+      .metric{padding:6px 7px;border-radius:12px}
+      .metric-top{gap:3px;margin-bottom:4px}
+      .metric-icon{display:none}
+      .metric-name{font-size:0;line-height:1.2;white-space:nowrap}
+      .metric-name::after{font-size:.7rem;font-weight:900}
+      .metric[data-metric="work"] .metric-name::after{content:"工作完成"}
+      .metric[data-metric="satisfaction"] .metric-name::after{content:"主管滿意"}
+      .metric[data-metric="stamina"] .metric-name::after{content:"體力"}
+      .metric[data-metric="sanity"] .metric-name::after{content:"理智"}
+      .metric-value{font-size:.94rem}
+      .metric-bar{height:6px}
+      .stage{padding:8px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+      body[data-screen="game"] .stage{display:flex;flex-direction:column;min-height:0}
+      #gameScreen{display:flex;flex-direction:column;flex:1;min-height:0}
+      #gameScreen[hidden]{display:none!important}
+      .game-top{margin-bottom:6px}
+      .event-count{font-size:.95rem}
+      .progress-dots{display:none}
+      .ghost-btn{min-height:34px;padding:5px 11px;font-size:.9rem}
+      .timer-wrap{margin-bottom:8px;gap:8px}
+      .timer-label{font-size:.84rem;gap:4px}
+      .timer-label svg{width:16px;height:16px}
+      .timer-track{height:9px}
+      .timer-seconds{min-width:3rem;font-size:.92rem}
+      .paused-banner{margin-bottom:8px;padding:9px 12px}
+      /* 對話框只顯示說話角色與台詞，標題、說明、身分小字都拿掉 */
+      .event-card{padding:12px 14px;border-radius:18px;box-shadow:4px 4px 0 rgba(23,35,59,.16)}
+      .event-card::before{display:none}
+      .speaker-row{gap:9px;margin-bottom:8px}
+      .avatar{width:36px;height:36px;flex-basis:36px;border-radius:11px}
+      .speaker-name{font-size:1rem}
+      .speaker-meta{display:none}
+      .event-time{padding:4px 8px;font-size:.85rem}
+      .event-title,.event-body{display:none}
+      .quote{margin:0;padding:10px 12px;border-left-width:5px;border-radius:0 12px 12px 0;font-size:1.08rem;line-height:1.5}
+      .event-card[data-speaker="employee"] .quote{border-left-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,transparent)}
+      /* 三個選項固定在下半部，只留白色大字 */
+      .choices{margin-top:auto;padding-top:10px;gap:8px}
+      .choice-btn{grid-template-columns:38px 1fr;min-height:56px;padding:10px 14px;border-radius:16px;background:var(--navy-2);color:#fff;box-shadow:3px 3px 0 rgba(23,35,59,.25)}
+      .choice-btn:hover{background:var(--navy)}
+      .choice-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(23,35,59,.25)}
+      .choice-key{width:38px;height:38px;border-radius:12px;background:var(--gold);color:#17233b}
+      .choice-btn:nth-child(2) .choice-key{background:var(--teal);color:#fff}
+      .choice-btn:nth-child(3) .choice-key{background:var(--coral);color:#fff}
+      .choice-label{font-size:1.18rem;color:#fff;letter-spacing:.02em}
+      .choice-arrow{display:none}
+      .feedback{margin-top:auto;padding:13px 14px;border-radius:18px}
+      .feedback-head{margin-bottom:7px}
+      .feedback-text{font-size:1rem;line-height:1.55}
+      .delta-chips{margin-top:10px;gap:6px}
+      .delta-chip{padding:5px 8px;font-size:.82rem}
+      .feedback-actions{margin-top:12px}
+      .feedback-actions .primary-btn{min-height:48px}
+    }
+    @media (max-width:900px) and (max-height:720px){
+      .sound-btn{min-height:32px}
+      .clock{font-size:1.3rem}
+      .scene{height:clamp(92px,16dvh,118px)}
+      .metric{padding:5px 7px}
+      .avatar{width:30px;height:30px;flex-basis:30px}
+      .quote{padding:8px 11px;font-size:1rem;line-height:1.45}
+      .choice-btn{min-height:50px}
+      .choice-label{font-size:1.1rem}
+    }
   </style>
 </head>
 <body data-screen="start">
@@ -1642,6 +1730,9 @@
         if(speaker==="boss"){
           return '<svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" fill="#2b3448"/><path d="M10 80c3-20 15-30 30-30s27 10 30 30Z" fill="#111827"/><path d="M34 52h12l-3 20h-6Z" fill="#fffaf0"/><path d="M39 55l2 15 2-15-2-3Z" fill="#e9b44c"/><circle cx="40" cy="32" r="20" fill="#d99a72" stroke="#0b1220" stroke-width="2.5"/><path d="M21 27c3-13 10-19 19-19s16 6 19 19c-6-6-12-9-19-9s-13 3-19 9Z" fill="#4b5563"/><rect x="23" y="29" width="15" height="9" rx="4" fill="#0b1220"/><rect x="42" y="29" width="15" height="9" rx="4" fill="#0b1220"/><path d="M26 31l7-1M45 31l7-1" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/><path d="M33 47h14" stroke="#111827" stroke-width="3.5" stroke-linecap="round"/></svg>';
         }
+        if(speaker==="employee"){
+          return '<svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" fill="#dbeafe"/><path d="M10 80c3-20 15-30 30-30s27 10 30 30Z" fill="#2563eb"/><path d="M34 52h12l-3 20h-6Z" fill="#fffaf0"/><path d="M39 55l2 15 2-15-2-3Z" fill="#e4572e"/><circle cx="40" cy="32" r="20" fill="#f2b183" stroke="#17233b" stroke-width="2.5"/><path d="M21 27c3-13 10-19 19-19s16 6 19 19c-6-6-12-9-19-9s-13 3-19 9Z" fill="#2d211c"/><path d="M27 36h7M46 36h7" stroke="#17233b" stroke-width="2.6" stroke-linecap="round"/><path d="M33 47c4-3 10-3 14 0" fill="none" stroke="#17233b" stroke-width="3" stroke-linecap="round"/></svg>';
+        }
         if(speaker==="colleague"){
           return '<svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" fill="#d9f0ea"/><path d="M12 80c3-19 14-28 28-28s25 9 28 28Z" fill="#0f766e"/><circle cx="40" cy="34" r="19" fill="#f6c39a" stroke="#17233b" stroke-width="2.5"/><circle cx="24" cy="22" r="8" fill="#5b3a29"/><circle cx="36" cy="15" r="9" fill="#5b3a29"/><circle cx="50" cy="17" r="8" fill="#5b3a29"/><circle cx="57" cy="26" r="7" fill="#5b3a29"/><path d="M28 34c2-3 6-3 8 0M45 34c2-3 6-3 8 0" fill="none" stroke="#17233b" stroke-width="2.6" stroke-linecap="round"/><path d="M32 44c5 4 11 4 16 0" fill="none" stroke="#17233b" stroke-width="3" stroke-linecap="round"/></svg>';
         }
@@ -1708,9 +1799,8 @@
           var button=document.createElement("button");
           button.type="button";
           button.className="choice-btn";
-          button.innerHTML='<span class="choice-key">'+(i+1)+'</span><span><span class="choice-label"></span><span class="choice-detail"></span></span><svg class="choice-arrow"><use href="#icon-arrow"/></svg>';
+          button.innerHTML='<span class="choice-key">'+(i+1)+'</span><span class="choice-label"></span><svg class="choice-arrow"><use href="#icon-arrow"/></svg>';
           button.querySelector(".choice-label").textContent=choice.label;
-          button.querySelector(".choice-detail").textContent=choice.detail;
           button.addEventListener("click",function(){ choose(choice); });
           el.choices.appendChild(button);
         });
@@ -1803,6 +1893,12 @@
         el.scene.dataset.reaction=isTimeout?"bad":(net>=0?"good":"bad");
         el.sceneBubble.textContent=say ? ("我：「"+say+"」") : stamp+"！";
         el.sceneBubble.classList.add("show");
+        if(window.innerWidth<=900 && say){
+          el.eventCard.dataset.speaker="employee";
+          el.speakerAvatar.innerHTML=avatarSVG("employee");
+          el.speakerName.textContent="我";
+          el.eventQuote.textContent="「"+say+"」";
+        }
         if(isTimeout) sfx("timeout"); else sfx(net>=0?"good":"bad");
         if(say) speak("employee",say,false);
         el.choices.hidden=true;
